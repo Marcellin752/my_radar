@@ -1,0 +1,16 @@
+/*
+** EPITECH PROJECT, 2026
+** my_radar
+** File description:
+** hearder file for utils
+*/
+
+#ifndef UTILS_H_
+    #define UTILS_H_
+int my_strlen(char *str);
+void my_putstr(char *str);
+void my_puterror(char *str);
+int my_strcmp(const char *s1, const char *s2);
+void print_usage(void);
+
+#endif
