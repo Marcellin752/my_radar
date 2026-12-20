@@ -1,0 +1,24 @@
+/*
+** EPITECH PROJECT, 2026
+** my_radar
+** File description:
+** run_system
+*/
+
+#include "my_radar.h"
+
+int run_system(char *file_path)
+{
+    system_t sys;
+    sfEvent event;
+
+    if (!file_path || init_system(&sys))
+        return 84;
+    while (sfRenderWindow_isOpen(sys.window)) {
+        while (sfRenderWindow_pollEvent(sys.window, &event))
+            manage_events(&sys, &event);
+        draw_utils(&sys);
+    }
+    clean_up(&sys);
+    return 0;
+}

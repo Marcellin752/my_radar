@@ -1,0 +1,20 @@
+/*
+** EPITECH PROJECT, 2026
+** my_radar
+** File description:
+** system initialisation
+*/
+
+#include "my_radar.h"
+
+int init_system(system_t *sys)
+{
+    sys->mode = (sfVideoMode){1920, 1080, 32};
+    sys->window = sfRenderWindow_create(sys->mode, "MY RADAR", sfResize | sfClose, NULL);
+    if (!sys->window)
+        return 84;
+    if (init_textures(sys) || init_sprites(sys) || init_text(sys))
+        return 84;
+    sys->state = INITIAL;
+    return 0;
+}

@@ -16,4 +16,36 @@
     #include <sys/stat.h>
     #include <SFML/Window/Export.h>
     #include "utils.h"
+
+/* STATE OF THE SIMULATION WINDOW */
+    #define INITIAL 0
+    #define SIMULATION 1
+    #define PAUSE 2
+    #define END 3
+
+/* WINDOW SYSTEM COMPONENTS */
+
+typedef struct system_s {
+    sfRenderWindow *window;
+    sfVideoMode mode;
+    sfTexture *map_texture;
+    sfSprite *map_sprite;
+    sfTexture *tower_texture;
+    sfSprite *tower_sprite;
+    sfTexture *plane_texture;
+    sfSprite *plane_sprite;
+    sfText *text;
+    sfFont *font;
+    int state;
+} system_t;
+
+int init_textures(system_t *sys);
+int init_sprites(system_t *sys);
+int init_system(system_t *sys);
+int init_text(system_t *sys);
+void clean_up(system_t *sys);
+void manage_events(system_t *system, sfEvent *event);
+void draw_utils(system_t *sys);
+int run_system(char *file_path);
+
 #endif

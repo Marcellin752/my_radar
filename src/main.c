@@ -16,7 +16,7 @@ int main(int ac, char **av)
     if (my_strcmp(av[1], "-h") == 0) {
         print_usage();
     } else {
-        my_putstr("This part is in implementation\n");
+        run_system(av[1]);
     }
     return 0;
 }

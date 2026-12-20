@@ -1,0 +1,36 @@
+/*
+** EPITECH PROJECT, 2026
+** my_radar
+** File description:
+** clean_up
+*/
+
+#include "my_radar.h"
+
+void destroy_textures(system_t *sys)
+{
+    sfTexture_destroy(sys->map_texture);
+    sfTexture_destroy(sys->plane_texture);
+    sfTexture_destroy(sys->tower_texture);
+}
+
+void destroy_sprites(system_t *sys)
+{
+    sfSprite_destroy(sys->map_sprite);
+    sfSprite_destroy(sys->plane_sprite);
+    sfSprite_destroy(sys->tower_sprite);
+}
+
+void destroy_text(system_t *sys)
+{
+    sfFont_destroy(sys->font);
+    sfText_destroy(sys->text);
+}
+
+void clean_up(system_t *sys)
+{
+    destroy_textures(sys);
+    destroy_sprites(sys);
+    destroy_text(sys);
+    sfRenderWindow_destroy(sys->window);
+}
