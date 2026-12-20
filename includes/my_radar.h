@@ -44,6 +44,7 @@ int init_sprites(system_t *sys);
 int init_system(system_t *sys);
 int init_text(system_t *sys);
 void clean_up(system_t *sys);
+void manage_states(system_t *sys, sfEvent *event);
 void manage_events(system_t *system, sfEvent *event);
 void draw_utils(system_t *sys);
 int run_system(char *file_path);

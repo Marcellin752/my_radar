@@ -10,8 +10,7 @@
 void manage_events(system_t *sys, sfEvent *event)
 {
     if (event->type == sfEvtClosed || (event->type == sfEvtKeyPressed
-                                       && sfKeyboard_isKeyPressed(sfKeyEscape)))
+            && sfKeyboard_isKeyPressed(sfKeyEscape)))
         sfRenderWindow_close(sys->window);
-    if (sys->state == INITIAL && event->type == sfEvtKeyPressed)
-        sys->state = SIMULATION;
+    manage_states(sys, event);
 }

@@ -16,4 +16,3 @@ int init_text(system_t *sys)
     sfText_setFont(sys->text, sys->font);
     return 0;
 }
-

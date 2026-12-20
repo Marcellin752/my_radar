@@ -1,0 +1,14 @@
+/*
+** EPITECH PROJECT, 2026
+** my_radar
+** File description:
+** manage state
+*/
+
+#include "my_radar.h"
+
+void manage_states(system_t *sys, sfEvent *event)
+{
+    if (sys->state == INITIAL && event->type == sfEvtKeyPressed)
+        sys->state = SIMULATION;
+}

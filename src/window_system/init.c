@@ -10,7 +10,8 @@
 int init_system(system_t *sys)
 {
     sys->mode = (sfVideoMode){1920, 1080, 32};
-    sys->window = sfRenderWindow_create(sys->mode, "MY RADAR", sfResize | sfClose, NULL);
+    sys->window = sfRenderWindow_create(sys->mode, "MY RADAR",
+        sfResize | sfClose, NULL);
     if (!sys->window)
         return 84;
     if (init_textures(sys) || init_sprites(sys) || init_text(sys))
