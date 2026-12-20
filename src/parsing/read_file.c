@@ -15,7 +15,7 @@ char *read_file(char *path)
 
     stat(path, &buf);
     if (!file || buf.st_size <= 0) {
-        my_puterror("Empty or Incorect file.\n"");
+        my_puterror("Empty or Incorect file.\n");
         return NULL;
     }
     content = malloc(sizeof(char) * (buf.st_size + 1));

@@ -56,6 +56,10 @@ typedef struct system_s {
     sfText *text;
     sfFont *font;
     int state;
+    int nb_planes;
+    plane_t *planes;
+    tower_t *towers;
+    int nb_towers;
 } system_t;
 
 int init_textures(system_t *sys);
@@ -71,4 +75,7 @@ int run_system(char *file_path);
 /* PARSING FUNCTIONS */
 
 char *read_file(char *path);
+int init_nb_entities(char **array, system_t *sys);
+int parse_file(char *path, system_t *sys);
+
 #endif
