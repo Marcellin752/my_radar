@@ -19,7 +19,7 @@ CFLAGS = -I./includes/ -Wall -Wextra -Werror -g3
 
 TEST_FLAGS = -I./includes/ ./tests/*.c -lcriterion --coverage
 
-TEST_SRC = src/utils/my_puterror.c src/utils/free_array.c src/utils/my_str_to_word_array.c
+TEST_SRC = src/utils/*.c src/parsing/*.c
 
 UNIT_TESTS = unit_tests
 

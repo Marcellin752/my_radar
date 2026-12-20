@@ -9,15 +9,6 @@
 #include "my_radar.h"
 #define SEP " \t\n"
 
-int array_len(char **arr)
-{
-    int i = 0;
-
-    while (arr[i] != NULL)
-        i++;
-    return i;
-}
-
 Test(my_str_to_word_array, single_word)
 {
     char **arr = my_str_to_word_array("hello", SEP);
