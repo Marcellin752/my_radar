@@ -37,5 +37,5 @@ python3 tools/generator.py -p <planes> -t <towers> [options]
 python3 tools/generator.py -p 100 -t 8 -o test_files/100_planes.rdr
 
 # Reproducible stress test with 5000 aircraft
-python3 tools/generator.py -p 5000 -t 20 -s 42 -o scripts/stress_5000.rdr
+python3 tools/generator.py -p 5000 -t 20 -s 42 -o tests_files/stress_5000.rdr
 ```

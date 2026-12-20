@@ -12,5 +12,7 @@ void my_putstr(char *str);
 void my_puterror(char *str);
 int my_strcmp(const char *s1, const char *s2);
 void print_usage(void);
+char **my_str_to_word_array(char *str, char *sep);
+void free_array(char **arr);
 
 #endif
