@@ -23,6 +23,25 @@
     #define PAUSE 2
     #define END 3
 
+/* PLANE ENTITY */
+
+typedef struct plane_s {
+    int x_d;
+    int y_d;
+    int x_a;
+    int y_a;
+    int speed;
+    int delay;
+} plane_t;
+
+/* TOWER ENTITY */
+
+typedef struct tower_s {
+    int x;
+    int y;
+    int radius;
+} tower_t;
+
 /* WINDOW SYSTEM COMPONENTS */
 
 typedef struct system_s {
@@ -49,4 +68,7 @@ void manage_events(system_t *system, sfEvent *event);
 void draw_utils(system_t *sys);
 int run_system(char *file_path);
 
+/* PARSING FUNCTIONS */
+
+char *read_file(char *path);
 #endif
