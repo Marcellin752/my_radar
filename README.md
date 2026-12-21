@@ -1,9 +1,3 @@
-  
-   EPITECH PROJECT, 2026
-   my_radar
-   File description:
-   readme file
-  
 
 # MY RADAR
 
