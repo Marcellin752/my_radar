@@ -39,7 +39,7 @@ int get_the_tower(char *line, system_t *sys, int *index)
     sys->towers[*index].y = my_getnbr(buf_arr[2]);
     sys->towers[*index].radius = my_getnbr(buf_arr[3]);
     if (sys->towers[*index].x < 0 || sys->towers[*index].y < 0 ||
-        sys->towers[*index].radius < 0)	
+        sys->towers[*index].radius < 0)
         return 84;
     free_array(buf_arr);
     (*index)++;
@@ -76,12 +76,16 @@ int parse_file(char *path, system_t *sys)
     if (content == NULL)
         return 84;
     array = my_str_to_word_array(content, "\n");
-    if (!array)
-        return 84;
-    if (init_entities(array, sys)) {
-        my_puterror("Error or Incorect line found in the file.\n");
+    if (!array) {
+        free(content);
         return 84;
     }
+    if (init_entities(array, sys)) {
+        my_puterror("Error or Incorect line found in the file.\n");
+        free_array(array);
+        return 84;
+    }
+    free(content);
     free_array(array);
     return 0;
 }

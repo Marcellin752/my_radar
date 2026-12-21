@@ -10,7 +10,6 @@
 int my_getnbr(char *str)
 {
     int i = 0;
-
     int nbr = 0;
 
     for (i = 0; str[i] != '\0'; i++) {

@@ -17,10 +17,10 @@ int init_nb_entities(char **array, system_t *sys)
             nb_planes++;
             continue;
         }
-        if (array[i][0] == 'T')	{
+        if (array[i][0] == 'T') {
             nb_towers++;
             continue;
-	}
+        }
         my_puterror("Incorrect line found in the file.\n");
         return 84;
     }

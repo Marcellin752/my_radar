@@ -12,7 +12,7 @@ int run_system(char *file_path)
     system_t sys;
     sfEvent event;
 
-    if (!file_path || init_system(&sys))
+    if (parse_file(file_path, &sys) || init_system(&sys))
         return 84;
     while (sfRenderWindow_isOpen(sys.window)) {
         while (sfRenderWindow_pollEvent(sys.window, &event))

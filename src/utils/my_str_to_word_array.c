@@ -40,6 +40,8 @@ int count_chars(char *str, char *sep, int index)
 {
     int count = 0;
 
+    while (is_char_in_sep(str[index], sep))
+        index++;
     while (!is_char_in_sep(str[index], sep) && str[index] != '\0') {
         count++;
         index++;
