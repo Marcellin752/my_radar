@@ -20,7 +20,10 @@ void draw_utils(system_t *sys)
 {
     sfRenderWindow_clear(sys->window, sfBlack);
     sfRenderWindow_drawSprite(sys->window, sys->map_sprite, NULL);
-    if (sys->state == INITIAL)
+    if (sys->state == INITIAL) {
         draw_initial_state(sys);
+    } else if (sys->state == SIMULATION) {
+        draw_planes(sys);
+    }
     sfRenderWindow_display(sys->window);
 }
