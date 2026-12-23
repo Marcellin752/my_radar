@@ -19,5 +19,6 @@ int init_system(system_t *sys)
     if (init_shapes(sys) || init_clock(sys))
         return 84;
     sys->state = INITIAL;
+    init_planes_position(sys);
     return 0;
 }

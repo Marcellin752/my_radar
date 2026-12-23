@@ -10,14 +10,14 @@
 void plane_sets(system_t *sys, plane_t *plane)
 {
     sfRectangleShape_setPosition(sys->hitbox,
-        (sfVector2f){plane->x_d, plane->y_d});
+        plane->pos);
     if (plane->in_area) {
         sfRectangleShape_setOutlineColor(sys->hitbox, sfGreen);
     } else {
         sfRectangleShape_setOutlineColor(sys->hitbox, sfRed);
     }
     sfSprite_setPosition(sys->plane_sprite,
-        (sfVector2f){plane->x_d, plane->y_d});
+        plane->pos);
 }
 
 void draw_planes(system_t *sys)

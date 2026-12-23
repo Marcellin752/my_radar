@@ -37,6 +37,8 @@ typedef struct plane_s {
     int y_a;
     int speed;
     int delay;
+    sfVector2f pos;
+    sfVector2f velocity;
     int in_area;
 } plane_t;
 
@@ -80,6 +82,7 @@ int init_system(system_t *sys);
 int init_text(system_t *sys);
 int init_shapes(system_t *sys);
 int init_clock(system_t *sys);
+void init_planes_position(system_t *sys);
 
 void clean_up(system_t *sys);
 void manage_states(system_t *sys, sfEvent *event);
