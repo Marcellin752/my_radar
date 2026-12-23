@@ -24,6 +24,6 @@ int init_shapes(system_t *sys)
     }
     sfCircleShape_setFillColor(sys->control_area, sfTransparent);
     sfCircleShape_setOutlineColor(sys->control_area, sfGreen);
+    sfCircleShape_setOutlineThickness(sys->control_area, 2.0);
     return 0;
 }
-

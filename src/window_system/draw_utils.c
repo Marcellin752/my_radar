@@ -23,6 +23,7 @@ void draw_utils(system_t *sys)
     if (sys->state == INITIAL) {
         draw_initial_state(sys);
     } else if (sys->state == SIMULATION) {
+        draw_towers(sys);
         draw_planes(sys);
     }
     sfRenderWindow_display(sys->window);

@@ -23,6 +23,9 @@
     #define PAUSE 2
     #define END 3
 
+/* WINDOW HEIGHT */
+    #define WIN_H 1080.0f
+
 /* PLANE ENTITY */
 
 typedef struct plane_s {
@@ -78,6 +81,7 @@ void manage_events(system_t *system, sfEvent *event);
 void draw_utils(system_t *sys);
 int run_system(char *file_path);
 void draw_planes(system_t *sys);
+void draw_towers(system_t *sys);
 
 /* PARSING FUNCTIONS */
 
