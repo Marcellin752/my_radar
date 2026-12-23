@@ -83,11 +83,13 @@ int init_text(system_t *sys);
 int init_shapes(system_t *sys);
 int init_clock(system_t *sys);
 void init_planes_position(system_t *sys);
+void init_plane_velocity(system_t *sys);
 
 void clean_up(system_t *sys);
 void manage_states(system_t *sys, sfEvent *event);
 void manage_events(system_t *system, sfEvent *event);
 void update_time(system_t *sys);
+void update_position(system_t *sys);
 
 /* RENDERING */
 void draw_utils(system_t *sys);

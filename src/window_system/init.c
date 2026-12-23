@@ -20,5 +20,6 @@ int init_system(system_t *sys)
         return 84;
     sys->state = INITIAL;
     init_planes_position(sys);
+    init_plane_velocity(sys);
     return 0;
 }

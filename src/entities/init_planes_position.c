@@ -14,4 +14,3 @@ void init_planes_position(system_t *sys)
         sys->planes[i].pos.y = sys->planes[i].y_d;
     }
 }
-

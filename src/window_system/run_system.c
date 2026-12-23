@@ -19,6 +19,7 @@ int run_system(char *file_path)
             manage_events(&sys, &event);
         draw_utils(&sys);
         update_time(&sys);
+        update_position(&sys);
     }
     clean_up(&sys);
     return 0;
