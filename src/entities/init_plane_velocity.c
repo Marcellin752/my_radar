@@ -20,5 +20,7 @@ void init_plane_velocity(system_t *sys)
         sys->planes[i].velocity =
             (sfVector2f){(dx / dist) * sys->planes[i].speed,
             (dy / dist) * sys->planes[i].speed};
+        sys->planes[i].angle = atan2f(sys->planes[i].velocity.y,
+            sys->planes[i].velocity.x) * (180.0f / M_PI);
     }
 }

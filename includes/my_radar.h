@@ -39,6 +39,7 @@ typedef struct plane_s {
     int delay;
     sfVector2f pos;
     sfVector2f velocity;
+    float angle;
     int in_area;
 } plane_t;
 

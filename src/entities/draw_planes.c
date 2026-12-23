@@ -16,8 +16,10 @@ void plane_sets(system_t *sys, plane_t *plane)
     } else {
         sfRectangleShape_setOutlineColor(sys->hitbox, sfRed);
     }
+    sfRectangleShape_setRotation(sys->hitbox, plane->angle);
     sfSprite_setPosition(sys->plane_sprite,
         plane->pos);
+    sfSprite_setRotation(sys->plane_sprite, plane->angle);
 }
 
 void draw_planes(system_t *sys)
