@@ -1,0 +1,29 @@
+/*
+** EPITECH PROJECT, 2026
+** my_radar
+** File description:
+** init_shapes
+*/
+
+#include "my_radar.h"
+
+int init_shapes(system_t *sys)
+{
+    sys->hitbox = sfRectangleShape_create();
+    if (!sys->hitbox) {
+        my_puterror("Error when creating plane hitbox.\n");
+        return 84;
+    }
+    sfRectangleShape_setFillColor(sys->hitbox, sfTransparent);
+    sfRectangleShape_setOutlineThickness(sys->hitbox, 2.0);
+    sfRectangleShape_setScale(sys->hitbox, (sfVector2f){20.0, 20.0});
+    sys->control_area = sfCircleShape_create();
+    if (!sys->control_area) {
+        my_puterror("Error when creating control area.\n");
+        return 84;
+    }
+    sfCircleShape_setFillColor(sys->control_area, sfTransparent);
+    sfCircleShape_setOutlineColor(sys->control_area, sfGreen);
+    return 0;
+}
+

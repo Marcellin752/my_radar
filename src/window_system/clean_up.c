@@ -27,10 +27,17 @@ void destroy_text(system_t *sys)
     sfText_destroy(sys->text);
 }
 
+void destroy_shapes(system_t *sys)
+{
+    sfRectangleShape_destroy(sys->hitbox);
+    sfCircleShape_destroy(sys->control_area);
+}
+
 void clean_up(system_t *sys)
 {
     destroy_textures(sys);
     destroy_sprites(sys);
     destroy_text(sys);
+    destroy_shapes(sys);
     sfRenderWindow_destroy(sys->window);
 }

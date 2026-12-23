@@ -60,6 +60,8 @@ typedef struct system_s {
     plane_t *planes;
     tower_t *towers;
     int nb_towers;
+    sfRectangleShape *hitbox;
+    sfCircleShape *control_area;
 } system_t;
 
 int init_textures(system_t *sys);
