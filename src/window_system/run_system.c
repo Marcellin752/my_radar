@@ -18,6 +18,7 @@ int run_system(char *file_path)
         while (sfRenderWindow_pollEvent(sys.window, &event))
             manage_events(&sys, &event);
         draw_utils(&sys);
+        update_time(&sys);
     }
     clean_up(&sys);
     return 0;

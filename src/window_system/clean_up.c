@@ -39,5 +39,8 @@ void clean_up(system_t *sys)
     destroy_sprites(sys);
     destroy_text(sys);
     destroy_shapes(sys);
+    free(sys->planes);
+    free(sys->towers);
+    sfClock_destroy(sys->clock);
     sfRenderWindow_destroy(sys->window);
 }

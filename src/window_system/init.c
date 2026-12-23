@@ -16,7 +16,7 @@ int init_system(system_t *sys)
         return 84;
     if (init_textures(sys) || init_sprites(sys) || init_text(sys))
         return 84;
-    if (init_shapes(sys))
+    if (init_shapes(sys) || init_clock(sys))
         return 84;
     sys->state = INITIAL;
     return 0;

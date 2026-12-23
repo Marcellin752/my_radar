@@ -9,6 +9,9 @@
 
 void manage_states(system_t *sys, sfEvent *event)
 {
-    if (sys->state == INITIAL && event->type == sfEvtKeyPressed)
+    if (sys->state == INITIAL && event->type == sfEvtKeyPressed) {
         sys->state = SIMULATION;
+        sfClock_restart(sys->clock);
+        sys->total_time = 0;
+    }
 }
