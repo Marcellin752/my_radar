@@ -23,6 +23,9 @@
     #define PAUSE 2
     #define END 3
 
+/* WINDOW HEIGHT */
+    #define WIN_H 1080.0f
+
 /* PLANE ENTITY */
 
 typedef struct plane_s {
@@ -32,6 +35,7 @@ typedef struct plane_s {
     int y_a;
     int speed;
     int delay;
+    int in_area;
 } plane_t;
 
 /* TOWER ENTITY */
@@ -60,17 +64,24 @@ typedef struct system_s {
     plane_t *planes;
     tower_t *towers;
     int nb_towers;
+    sfRectangleShape *hitbox;
+    sfCircleShape *control_area;
 } system_t;
 
+/* INITIALISATION */
 int init_textures(system_t *sys);
 int init_sprites(system_t *sys);
 int init_system(system_t *sys);
 int init_text(system_t *sys);
+int init_shapes(system_t *sys);
+
 void clean_up(system_t *sys);
 void manage_states(system_t *sys, sfEvent *event);
 void manage_events(system_t *system, sfEvent *event);
 void draw_utils(system_t *sys);
 int run_system(char *file_path);
+void draw_planes(system_t *sys);
+void draw_towers(system_t *sys);
 
 /* PARSING FUNCTIONS */
 

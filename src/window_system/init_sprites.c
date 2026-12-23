@@ -18,5 +18,7 @@ int init_sprites(system_t *sys)
     sfSprite_setScale(sys->map_sprite, (sfVector2f){1.8, 1.2});
     sfSprite_setTexture(sys->tower_sprite, sys->tower_texture, sfTrue);
     sfSprite_setTexture(sys->plane_sprite, sys->plane_texture, sfTrue);
+    sfSprite_setScale(sys->plane_sprite, (sfVector2f){0.07, 0.08});
+    sfSprite_setScale(sys->tower_sprite, (sfVector2f){0.15, 0.15});
     return 0;
 }
