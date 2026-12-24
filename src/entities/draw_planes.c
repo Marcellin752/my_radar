@@ -9,15 +9,18 @@
 
 void plane_sets(system_t *sys, plane_t *plane)
 {
+    update_plane_status(sys, plane);
     sfRectangleShape_setPosition(sys->hitbox,
-        (sfVector2f){plane->x_d, plane->y_d});
+        plane->pos);
     if (plane->in_area) {
         sfRectangleShape_setOutlineColor(sys->hitbox, sfGreen);
     } else {
         sfRectangleShape_setOutlineColor(sys->hitbox, sfRed);
     }
+    sfRectangleShape_setRotation(sys->hitbox, plane->angle);
     sfSprite_setPosition(sys->plane_sprite,
-        (sfVector2f){plane->x_d, plane->y_d});
+        plane->pos);
+    sfSprite_setRotation(sys->plane_sprite, plane->angle);
 }
 
 void draw_planes(system_t *sys)
@@ -25,6 +28,8 @@ void draw_planes(system_t *sys)
     for (int i = 0; i < sys->nb_planes; i++) {
         sys->planes[i].in_area = 1;
         plane_sets(sys, &sys->planes[i]);
+        if (sys->planes[i].status != ACTIVE)
+            continue;
         sfRenderWindow_drawRectangleShape(sys->window, sys->hitbox, NULL);
         sfRenderWindow_drawSprite(sys->window, sys->plane_sprite, NULL);
     }

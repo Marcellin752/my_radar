@@ -26,6 +26,14 @@
 /* WINDOW HEIGHT */
     #define WIN_H 1080.0f
 
+    #define MICROSECONDS_PER_SECOND 1000000.0f
+
+/* STATE OF THE PLANE */
+    #define INACTIVE 0
+    #define ACTIVE 1
+    #define IN_COLISION 2
+    #define LANDED 3
+
 /* PLANE ENTITY */
 
 typedef struct plane_s {
@@ -35,7 +43,11 @@ typedef struct plane_s {
     int y_a;
     int speed;
     int delay;
+    sfVector2f pos;
+    sfVector2f velocity;
+    float angle;
     int in_area;
+    int status;
 } plane_t;
 
 /* TOWER ENTITY */
@@ -66,6 +78,9 @@ typedef struct system_s {
     int nb_towers;
     sfRectangleShape *hitbox;
     sfCircleShape *control_area;
+    sfClock *clock;
+    float dt;
+    float total_time;
 } system_t;
 
 /* INITIALISATION */
@@ -74,10 +89,18 @@ int init_sprites(system_t *sys);
 int init_system(system_t *sys);
 int init_text(system_t *sys);
 int init_shapes(system_t *sys);
+int init_clock(system_t *sys);
+void init_planes_position(system_t *sys);
+void init_plane_velocity(system_t *sys);
 
 void clean_up(system_t *sys);
 void manage_states(system_t *sys, sfEvent *event);
 void manage_events(system_t *system, sfEvent *event);
+void update_time(system_t *sys);
+void update_position(system_t *sys);
+void update_plane_status(system_t *sys, plane_t *plane);
+
+/* RENDERING */
 void draw_utils(system_t *sys);
 int run_system(char *file_path);
 void draw_planes(system_t *sys);
