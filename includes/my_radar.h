@@ -28,6 +28,12 @@
 
     #define MICROSECONDS_PER_SECOND 1000000.0f
 
+/* STATE OF THE PLANE */
+    #define INACTIVE 0
+    #define ACTIVE 1
+    #define IN_COLISION 2
+    #define LANDED 3
+
 /* PLANE ENTITY */
 
 typedef struct plane_s {
@@ -41,6 +47,7 @@ typedef struct plane_s {
     sfVector2f velocity;
     float angle;
     int in_area;
+    int status;
 } plane_t;
 
 /* TOWER ENTITY */
@@ -91,6 +98,7 @@ void manage_states(system_t *sys, sfEvent *event);
 void manage_events(system_t *system, sfEvent *event);
 void update_time(system_t *sys);
 void update_position(system_t *sys);
+void update_plane_status(system_t *sys, plane_t *plane);
 
 /* RENDERING */
 void draw_utils(system_t *sys);
