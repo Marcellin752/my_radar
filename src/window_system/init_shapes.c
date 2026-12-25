@@ -16,7 +16,8 @@ int init_shapes(system_t *sys)
     }
     sfRectangleShape_setFillColor(sys->hitbox, sfTransparent);
     sfRectangleShape_setOutlineThickness(sys->hitbox, 2.0);
-    sfRectangleShape_setSize(sys->hitbox, (sfVector2f){20, 20});
+    sfRectangleShape_setSize(sys->hitbox,
+        (sfVector2f){HITBOX_SIZE, HITBOX_SIZE});
     sys->control_area = sfCircleShape_create();
     if (!sys->control_area) {
         my_puterror("Error when creating control area.\n");

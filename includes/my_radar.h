@@ -23,15 +23,16 @@
     #define PAUSE 2
     #define END 3
 
-/* WINDOW HEIGHT */
-    #define WIN_H 1080.0f
-
+/* USEFUL CONSTS */
+    #define WIN_H 1080
+    #define WIN_W 1920
+    #define HITBOX_SIZE 20
     #define MICROSECONDS_PER_SECOND 1000000.0f
 
 /* STATE OF THE PLANE */
     #define INACTIVE 0
     #define ACTIVE 1
-    #define IN_COLISION 2
+    #define DESTROYED 2
     #define LANDED 3
 
 /* PLANE ENTITY */
@@ -99,6 +100,10 @@ void manage_events(system_t *system, sfEvent *event);
 void update_time(system_t *sys);
 void update_position(system_t *sys);
 void update_plane_status(system_t *sys, plane_t *plane);
+sfFloatRect plane_hitbox(plane_t *plane);
+int rects_overlap(sfFloatRect *a, sfFloatRect *b);
+void update_areas(system_t *sys);
+void update_collision(system_t *sys);
 
 /* RENDERING */
 void draw_utils(system_t *sys);

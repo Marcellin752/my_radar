@@ -12,7 +12,7 @@ void update_plane_status(system_t *sys, plane_t *plane)
     float rx = plane->x_a - plane->pos.x;
     float ry = plane->y_a - plane->pos.y;
 
-    if (sqrtf(rx * rx + ry * ry) <= 20.0f) {
+    if (sqrtf(rx * rx + ry * ry) <= 10.0f) {
         plane->pos.x = plane->x_a;
         plane->pos.y = plane->y_a;
         plane->status = LANDED;
