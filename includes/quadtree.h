@@ -1,0 +1,30 @@
+/*
+** EPITECH PROJECT, 2026
+** my_radar
+** File description:
+** quadtree header
+*/
+
+#include <SFML/Graphics.h>
+
+#ifndef QUADTREE_H_
+    #define QUADTREE_H_
+
+    #define QT_CAPACITY 8
+    #define QT_MAX_DEPTH 6
+
+typedef struct qt_item_s {
+    int index;
+    sfFloatRect rect;
+    struct qt_item_s *next;
+} qt_item_t;
+
+typedef struct quadtree_s {
+    sfFloatRect bounds;
+    qt_item_t *items;
+    int count;
+    int depth;
+    struct quadtree_s *child[4];
+} quadtree_t;
+
+#endif

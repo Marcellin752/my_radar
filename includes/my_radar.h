@@ -16,6 +16,7 @@
     #include <sys/stat.h>
     #include <SFML/Window/Export.h>
     #include "utils.h"
+    #include "quadtree.h"
 
 /* STATE OF THE SIMULATION WINDOW */
     #define INITIAL 0
