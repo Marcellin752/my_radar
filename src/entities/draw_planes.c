@@ -25,8 +25,8 @@ void plane_sets(system_t *sys, plane_t *plane)
 
 void draw_planes(system_t *sys)
 {
+    update_areas(sys);
     for (int i = 0; i < sys->nb_planes; i++) {
-        sys->planes[i].in_area = 1;
         plane_sets(sys, &sys->planes[i]);
         if (sys->planes[i].status != ACTIVE)
             continue;
