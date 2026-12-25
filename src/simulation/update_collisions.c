@@ -29,7 +29,7 @@ void update_collision(system_t *sys)
     for (int i = 0; i < sys->nb_planes; i++) {
         if (sys->planes[i].status != ACTIVE)
             continue;
-        for (int j = i +1; j < sys->nb_planes; j++) {
+        for (int j = i + 1; j < sys->nb_planes; j++) {
             check_pair(sys, i, j);
         }
     }
