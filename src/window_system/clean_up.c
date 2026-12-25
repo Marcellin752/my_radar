@@ -41,6 +41,7 @@ void clean_up(system_t *sys)
     destroy_shapes(sys);
     free(sys->planes);
     free(sys->towers);
+    free(sys->found);
     sfClock_destroy(sys->clock);
     sfRenderWindow_destroy(sys->window);
 }

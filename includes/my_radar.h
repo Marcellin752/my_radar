@@ -16,6 +16,7 @@
     #include <sys/stat.h>
     #include <SFML/Window/Export.h>
     #include "utils.h"
+    #include "quadtree.h"
 
 /* STATE OF THE SIMULATION WINDOW */
     #define INITIAL 0
@@ -82,6 +83,8 @@ typedef struct system_s {
     sfClock *clock;
     float dt;
     float total_time;
+    int *found;
+    int found_max;
 } system_t;
 
 /* INITIALISATION */
@@ -100,10 +103,11 @@ void manage_events(system_t *system, sfEvent *event);
 void update_time(system_t *sys);
 void update_position(system_t *sys);
 void update_plane_status(system_t *sys, plane_t *plane);
-sfFloatRect plane_hitbox(plane_t *plane);
+void plane_hitbox(plane_t const *plane, sfFloatRect *rect);
 int rects_overlap(sfFloatRect *a, sfFloatRect *b);
 void update_areas(system_t *sys);
-void update_collision(system_t *sys);
+int update_collision(system_t *sys);
+quadtree_t *build_quadtree(system_t *sys);
 
 /* RENDERING */
 void draw_utils(system_t *sys);

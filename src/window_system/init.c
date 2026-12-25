@@ -21,5 +21,9 @@ int init_system(system_t *sys)
     sys->state = INITIAL;
     init_planes_position(sys);
     init_plane_velocity(sys);
+    sys->found_max = sys->nb_planes * 4;
+    sys->found = malloc(sizeof(int) * sys->found_max);
+    if (sys->found == NULL)
+        return 84;
     return 0;
 }
