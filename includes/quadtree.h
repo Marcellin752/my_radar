@@ -27,10 +27,18 @@ typedef struct quadtree_s {
     struct quadtree_s *child[4];
 } quadtree_t;
 
+typedef struct qt_query_s {
+    sfFloatRect zone;
+    int *found;
+    int count;
+    int max;
+} qt_query_t;
+
 
 quadtree_t *qt_create(sfFloatRect *bounds, int depth);
 void qt_destroy(quadtree_t *node);
 int qt_push_item(quadtree_t *node, int index, sfFloatRect *rect);
 int qt_insert(quadtree_t *node, int index, sfFloatRect *rect);
+void qt_query(quadtree_t *node, qt_query_t *query);
 
 #endif
