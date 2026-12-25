@@ -13,6 +13,7 @@ void update_plane_area(system_t *sys, plane_t *plane)
     int dy;
     float radius;
 
+    plane->in_area = 0;
     for (int i = 0; i < sys->nb_towers; i++) {
         dx = plane->pos.x - sys->towers[i].x;
         dy = plane->pos.y - sys->towers[i].y;
@@ -22,7 +23,6 @@ void update_plane_area(system_t *sys, plane_t *plane)
             return;
         }
     }
-    plane->in_area = 0;
 }
 
 void update_areas(system_t *sys)

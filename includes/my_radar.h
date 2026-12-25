@@ -32,7 +32,7 @@
 /* STATE OF THE PLANE */
     #define INACTIVE 0
     #define ACTIVE 1
-    #define IN_COLISION 2
+    #define DESTROYED 2
     #define LANDED 3
 
 /* PLANE ENTITY */
@@ -100,9 +100,10 @@ void manage_events(system_t *system, sfEvent *event);
 void update_time(system_t *sys);
 void update_position(system_t *sys);
 void update_plane_status(system_t *sys, plane_t *plane);
-void plane_hitbox(plane_t *plane, sfFloatRect *rect);
+sfFloatRect plane_hitbox(plane_t *plane);
 int rects_overlap(sfFloatRect *a, sfFloatRect *b);
 void update_areas(system_t *sys);
+void update_collision(system_t *sys);
 
 /* RENDERING */
 void draw_utils(system_t *sys);

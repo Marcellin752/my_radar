@@ -7,10 +7,13 @@
 
 #include "my_radar.h"
 
-void plane_hitbox(plane_t *plane, sfFloatRect *rect)
+sfFloatRect plane_hitbox(plane_t *plane)
 {
-    rect->width = HITBOX_SIZE;
-    rect->height = HITBOX_SIZE;
-    rect->left = plane->pos.x - HITBOX_SIZE / 2.0f;
-    rect->top = plane->pos.y - HITBOX_SIZE / 2.0F;
+    sfFloatRect rect;
+
+    rect.width = HITBOX_SIZE;
+    rect.height = HITBOX_SIZE;
+    rect.left = plane->pos.x - HITBOX_SIZE / 2.0f;
+    rect.top = plane->pos.y - HITBOX_SIZE / 2.0F;
+    return rect;
 }
