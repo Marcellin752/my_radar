@@ -9,7 +9,6 @@
 
 void plane_sets(system_t *sys, plane_t *plane)
 {
-    update_plane_status(sys, plane);
     sfRectangleShape_setPosition(sys->hitbox,
         plane->pos);
     if (plane->in_area) {

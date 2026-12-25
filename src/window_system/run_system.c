@@ -17,10 +17,12 @@ int run_system(char *file_path)
     while (sfRenderWindow_isOpen(sys.window)) {
         while (sfRenderWindow_pollEvent(sys.window, &event))
             manage_events(&sys, &event);
-        update_time(&sys);
-        update_position(&sys);
-        update_areas(&sys);
-        update_collision(&sys);
+        if (sys.state == SIMULATION) {
+            update_time(&sys);
+            update_position(&sys);
+            update_areas(&sys);
+            update_collision(&sys);
+        }
         draw_utils(&sys);
     }
     clean_up(&sys);
