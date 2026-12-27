@@ -16,5 +16,9 @@ void print_usage(void);
 char **my_str_to_word_array(char *str, char *sep);
 void free_array(char **arr);
 int array_len(char **arr);
+int nb_len(int nb);
+char *my_int_to_str(int nb);
+char *my_strcpy(char *s1, char *s2);
+char *my_strcat(char *s1, char *s2);
 
 #endif

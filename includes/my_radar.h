@@ -65,7 +65,8 @@ typedef struct tower_s {
 typedef struct system_s {
     sfRenderWindow *window;
     sfVideoMode mode;
-    sfTexture *map_texture;
+    sfTexture *map_day;
+    sfTexture *map_night;
     sfSprite *map_sprite;
     sfTexture *tower_texture;
     sfSprite *tower_sprite;
@@ -80,11 +81,15 @@ typedef struct system_s {
     int nb_towers;
     sfRectangleShape *hitbox;
     sfCircleShape *control_area;
+    sfRectangleShape *panel;
     sfClock *clock;
     float dt;
     float total_time;
     int *found;
     int found_max;
+    int l_state;
+    int s_state;
+    int night_mode;
 } system_t;
 
 /* INITIALISATION */
@@ -114,6 +119,9 @@ void draw_utils(system_t *sys);
 int run_system(char *file_path);
 void draw_planes(system_t *sys);
 void draw_towers(system_t *sys);
+void draw_timer(system_t *sys);
+void manage_l_s(system_t *sys);
+void check_end_state(system_t *sys);
 
 /* PARSING FUNCTIONS */
 
