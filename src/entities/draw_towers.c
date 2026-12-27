@@ -18,7 +18,10 @@ void draw_towers(system_t *sys)
             (sfVector2f){sys->towers[i].x - radius, sys->towers[i].y - radius});
         sfSprite_setPosition(sys->tower_sprite,
             (sfVector2f){sys->towers[i].x - 35, sys->towers[i].y - 35});
-        sfRenderWindow_drawCircleShape(sys->window, sys->control_area, NULL);
-        sfRenderWindow_drawSprite(sys->window, sys->tower_sprite, NULL);
+        if (!sys->l_state)
+            sfRenderWindow_drawCircleShape(sys->window,
+                sys->control_area, NULL);
+        if (!sys->s_state)
+            sfRenderWindow_drawSprite(sys->window, sys->tower_sprite, NULL);
     }
 }
