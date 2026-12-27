@@ -65,7 +65,8 @@ typedef struct tower_s {
 typedef struct system_s {
     sfRenderWindow *window;
     sfVideoMode mode;
-    sfTexture *map_texture;
+    sfTexture *map_day;
+    sfTexture *map_night;
     sfSprite *map_sprite;
     sfTexture *tower_texture;
     sfSprite *tower_sprite;
@@ -80,6 +81,7 @@ typedef struct system_s {
     int nb_towers;
     sfRectangleShape *hitbox;
     sfCircleShape *control_area;
+    sfRectangleShape *panel;
     sfClock *clock;
     float dt;
     float total_time;
@@ -87,6 +89,7 @@ typedef struct system_s {
     int found_max;
     int l_state;
     int s_state;
+    int night_mode;
 } system_t;
 
 /* INITIALISATION */

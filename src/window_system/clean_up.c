@@ -9,7 +9,8 @@
 
 void destroy_textures(system_t *sys)
 {
-    sfTexture_destroy(sys->map_texture);
+    sfTexture_destroy(sys->map_day);
+    sfTexture_destroy(sys->map_night);
     sfTexture_destroy(sys->plane_texture);
     sfTexture_destroy(sys->tower_texture);
 }
@@ -31,6 +32,7 @@ void destroy_shapes(system_t *sys)
 {
     sfRectangleShape_destroy(sys->hitbox);
     sfCircleShape_destroy(sys->control_area);
+    sfRectangleShape_destroy(sys->panel);
 }
 
 void clean_up(system_t *sys)
