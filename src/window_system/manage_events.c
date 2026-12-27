@@ -20,6 +20,12 @@ void manage_keys(system_t *sys, sfEvent *event)
         sfSprite_setTexture(sys->map_sprite,
             sys->night_mode ? sys->map_night : sys->map_day, sfTrue);
     }
+    if (event->key.code == sfKeyM && sys->music != NULL) {
+        if (sfMusic_getStatus(sys->music) == sfPlaying)
+            sfMusic_pause(sys->music);
+        else
+            sfMusic_play(sys->music);
+    }
 }
 
 void manage_events(system_t *sys, sfEvent *event)
