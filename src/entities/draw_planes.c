@@ -28,7 +28,9 @@ void draw_planes(system_t *sys)
         plane_sets(sys, &sys->planes[i]);
         if (sys->planes[i].status != ACTIVE)
             continue;
-        sfRenderWindow_drawRectangleShape(sys->window, sys->hitbox, NULL);
-        sfRenderWindow_drawSprite(sys->window, sys->plane_sprite, NULL);
+        if (!sys->l_state)
+            sfRenderWindow_drawRectangleShape(sys->window, sys->hitbox, NULL);
+        if (!sys->s_state)
+            sfRenderWindow_drawSprite(sys->window, sys->plane_sprite, NULL);
     }
 }

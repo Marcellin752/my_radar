@@ -85,6 +85,8 @@ typedef struct system_s {
     float total_time;
     int *found;
     int found_max;
+    int l_state;
+    int s_state;
 } system_t;
 
 /* INITIALISATION */
@@ -115,6 +117,7 @@ int run_system(char *file_path);
 void draw_planes(system_t *sys);
 void draw_towers(system_t *sys);
 void draw_timer(system_t *sys);
+void manage_l_s(system_t *sys);
 
 /* PARSING FUNCTIONS */
 

@@ -19,8 +19,8 @@ void draw_timer(system_t *sys)
     my_strcat(time, ":");
     my_strcat(time, time_s);
     sfText_setString(sys->text, time);
-    sfText_setPosition(sys->text, (sfVector2f){1800, 20});
-    sfText_setCharacterSize(sys->text, 25);
+    sfText_setPosition(sys->text, (sfVector2f){1750, 20});
+    sfText_setCharacterSize(sys->text, 35);
     sfRenderWindow_drawText(sys->window, sys->text, NULL);
     free(time_s);
     free(time_m);
