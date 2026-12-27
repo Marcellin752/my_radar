@@ -118,6 +118,7 @@ void draw_planes(system_t *sys);
 void draw_towers(system_t *sys);
 void draw_timer(system_t *sys);
 void manage_l_s(system_t *sys);
+void check_end_state(system_t *sys);
 
 /* PARSING FUNCTIONS */
 

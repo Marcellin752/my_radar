@@ -22,6 +22,7 @@ int run_system(char *file_path)
             update_position(&sys);
             update_areas(&sys);
             update_collision(&sys);
+            check_end_state(&sys);
         }
         draw_utils(&sys);
     }
