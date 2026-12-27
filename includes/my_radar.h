@@ -15,6 +15,7 @@
     #include <stdlib.h>
     #include <sys/stat.h>
     #include <SFML/Window/Export.h>
+    #include <SFML/Audio.h>
     #include "utils.h"
     #include "quadtree.h"
 
@@ -90,6 +91,7 @@ typedef struct system_s {
     int l_state;
     int s_state;
     int night_mode;
+    sfMusic *music;
 } system_t;
 
 /* INITIALISATION */
@@ -101,6 +103,7 @@ int init_shapes(system_t *sys);
 int init_clock(system_t *sys);
 void init_planes_position(system_t *sys);
 void init_plane_velocity(system_t *sys);
+int init_music(system_t *sys);
 
 void clean_up(system_t *sys);
 void manage_states(system_t *sys, sfEvent *event);

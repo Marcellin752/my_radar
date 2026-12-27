@@ -45,5 +45,6 @@ void clean_up(system_t *sys)
     free(sys->towers);
     free(sys->found);
     sfClock_destroy(sys->clock);
+    sfMusic_destroy(sys->music);
     sfRenderWindow_destroy(sys->window);
 }
