@@ -114,6 +114,7 @@ void draw_utils(system_t *sys);
 int run_system(char *file_path);
 void draw_planes(system_t *sys);
 void draw_towers(system_t *sys);
+void draw_timer(system_t *sys);
 
 /* PARSING FUNCTIONS */
 
