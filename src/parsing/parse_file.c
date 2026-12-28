@@ -21,7 +21,7 @@ int get_the_plane(char *line, system_t *sys, int *index)
     sys->planes[*index].delay = my_getnbr(buf_arr[6]);
     if (sys->planes[*index].x_d < 0 || sys->planes[*index].y_d < 0 ||
         sys->planes[*index].x_a < 0 || sys->planes[*index].y_a < 0 ||
-        sys->planes[*index].speed < 0 ||
+        sys->planes[*index].speed <= 0 ||
         sys->planes[*index].delay < 0)
         return 84;
     free_array(buf_arr);

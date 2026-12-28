@@ -17,6 +17,11 @@ void init_plane_velocity(system_t *sys)
         dx = sys->planes[i].x_a - sys->planes[i].x_d;
         dy = sys->planes[i].y_a - sys->planes[i].y_d;
         dist = sqrtf(dx * dx + dy * dy);
+        if (dist == 0) {
+            sys->planes[i].velocity = (sfVector2f){0, 0};
+            sys->planes[i].angle = 0;
+            continue;
+        }
         sys->planes[i].velocity =
             (sfVector2f){(dx / dist) * sys->planes[i].speed,
             (dy / dist) * sys->planes[i].speed};
